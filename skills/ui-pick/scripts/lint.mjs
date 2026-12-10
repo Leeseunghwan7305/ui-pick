@@ -106,9 +106,28 @@ function probe() {
 
   // 6) 문구 · 이모지
   const text = document.body.innerText
-  const PROMO = ['손쉽게', '스마트한', '혁신적', '해보세요!', '경험해 보세요', '한 번에 해결', 'lorem', 'Lorem', '제목입니다', '내용입니다', '사용자1', '사용자 1', '홍길동', '예시 텍스트']
+  const PROMO = ['손쉽게', '간편하게', '스마트한', '똑똑한', '혁신적', '완벽한', '최적의', '새로운 경험', '지금 바로', '해보세요!', '경험해 보세요', '한 번에 해결', 'lorem', 'Lorem', '제목입니다', '내용입니다', '텍스트입니다', '사용자1', '사용자 1', '홍길동', '김철수', '예시 텍스트', '샘플']
   const hits = PROMO.filter((p) => text.includes(p))
   if (hits.length) E(`홍보 문구 · 가짜 데이터: ${hits.join(', ')}`)
+
+  // 한국어 AI 티 — 번역투 · 딱딱한 문구 · 말투 섞임 · 느낌표
+  const KO = [
+    [/를 통해|을 통해/g, '「~를 통해」 → 「~로」'], [/에 대한/g, '「~에 대한」 → 빼거나 「~」'],
+    [/하는 것이 가능|할 수 있습니다/g, '「~할 수 있습니다」 → 「~할 수 있어요」 또는 빼기'], [/되어[지집]/g, '「~되어집니다」 이중 피동 → 「~돼요」'],
+    [/\d+\s*개의\s/g, '「3개의 항목」 → 「항목 3개」'], [/당신|귀하|사용자님/g, '「당신 · 귀하」 → 주어 생략'],
+    [/하시겠습니까\?|주시기 바랍니다/g, '「~하시겠습니까? · ~주시기 바랍니다」 → 「~할까요? · ~해 주세요」'],
+    [/제출하기|확인하기|삭제하기|로드 중|로딩 중/g, '버튼 · 상태 말 → 「보내기 · 확인 · 삭제 · 불러오는 중」'],
+    [/존재하지 않습니다|발생하였습니다|완료되었습니다/g, '딱딱한 안내 → 「없어요 · 문제가 생겼어요 · 다 됐어요」'],
+  ]
+  const koHits = []
+  for (const [re, fix] of KO) { const m = text.match(re); if (m) koHits.push(`${fix} (${m.length}곳)`) }
+  if (koHits.length) (koHits.length >= 3 ? E : Wn)(`한국어 번역투 · 딱딱한 문구: ${koHits.join(' / ')}`)
+  const formal = (text.match(/[가-힣](니다|니까|십시오)(?=[.!?]?(\s|$))/g) || []).length
+  const polite = (text.match(/[가-힣](요|죠)(?=[.!?]?(\s|$))/g) || []).length
+  out.stats.tone = { formal, polite }
+  if (formal >= 2 && polite >= 2) Wn(`말투가 섞임 — 「~합니다」 ${formal}곳 · 「~해요」 ${polite}곳. 한 가지로`)
+  const bang = (text.match(/!/g) || []).length
+  if (bang >= 3) Wn(`느낌표 ${bang}개 — 0~1개로`)
   const emo = text.match(/\p{Extended_Pictographic}/gu) || []
   const emoOnly = emo.filter((c) => !/[©®™✓✔✕✗×→←↑↓▲▼●○◆■□★☆]/.test(c))
   if (emoOnly.length >= 2) E(`이모지 ${emoOnly.length}개 (${[...new Set(emoOnly)].slice(0, 5).join(' ')}) — 아이콘은 SVG 로`)
