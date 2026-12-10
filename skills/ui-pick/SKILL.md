@@ -54,6 +54,11 @@ description: 만들 앱 · 웹을 말하면 먼저 보기를 고르는 짧은 �
     | 랜딩 전체 구조 · CTA 배치 | **Lapa Ninja** `https://www.lapa.ninja` · **Land-book** `https://land-book.com` (스타트업 · SaaS) · Godly `https://godly.website` |
     | 제품 소개형 한 페이지 사이트 | **One Page Love** `https://onepagelove.com` |
   - 랜딩 갤러리는 화려한 것 위주라 그대로 따라가면 오히려 AI 티가 난다 — 구조 · 정보 순서 · 여백 리듬만 가져오고, 그라데이션 · 3D 장식은 버린다.
+  - **보지 않는 곳**: Dribbble · Behance · Pinterest 같은 포트폴리오 · 콘셉트 시안 사이트. 출시되지 않은 그림이 대부분이라 화려하기만 하고, 따라가면 AI 티가 더 난다. 레퍼런스는 **실제로 출시된 서비스 화면**만.
+- **국내 앱 느낌의 기준값 — 토스 디자인 시스템(TDS)** `https://tossmini-docs.toss.im/tds-mobile/` (공개 문서, 로그인 없음)
+  - 모바일 · 소비자용이거나 0단계에서 「단단하고 차분한 금융 앱 느낌」 류를 골랐으면 **먼저 본다**: 색 `…/foundation/colors/`, 글자 `…/foundation/typography/`, 컴포넌트 (Button · BottomCTA · ListRow · TextField · Bottom Sheet · Dialog · Toast 등).
+  - 가져오는 것: 글자 크기 단계 · 굵기, 회색 단계 쓰는 법, 목록 한 줄(ListRow) 구성, 하단 고정 버튼 · 바텀시트 패턴, 버튼 · 안내 문구 길이와 말투.
+  - 토스 고유 파랑 · 로고 · 일러스트는 쓰지 않는다 (브랜드는 베끼지 않는다). 업무 도구 · 다른 분위기를 골랐으면 글자 · 간격 감각만 참고하고 억지로 맞추지 않는다.
   - 레퍼런스 표의 `url` 에는 가능하면 그 사이트에서 본 화면 · 서비스 주소를 넣는다.
   - 화면 이미지를 시안에 붙여 넣지 않는다 — 보고 구조 · 간격 · 패턴만 가져온다.
 - 각각 「가져올 점」 한 줄. 지어내지 않는다 — 모르는 서비스는 넣지 않는다.
