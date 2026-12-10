@@ -1,0 +1,7 @@
+{
+  "name": "ui-pick",
+  "version": "0.1.0",
+  "description": "서비스 설명 한 줄로 실제 레퍼런스를 조사해 화면 시안 9개(레퍼런스 6 + 추천 3)를 한 페이지에 띄우고, 번호로 골라 섞고 다듬는다. AI 티 나는 디자인 금지 규칙 포함.",
+  "author": { "name": "이승환" },
+  "keywords": ["design", "ui", "ux", "mockup", "reference", "side-project"]
+}
