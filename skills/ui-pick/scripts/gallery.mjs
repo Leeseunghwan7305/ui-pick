@@ -189,7 +189,7 @@ ${flows.length ? `<h2>화면 흐름</h2>${flows.map(flowRow).join('')}` : ''}
   <div class="acts">
     <button type="button" data-cmd="더" disabled title="기준 시안 근처로 더">더 보기</button>
     <button type="button" data-cmd="흐름" disabled title="기준 시안을 첫 화면 → 상세 → 완료까지">흐름</button>
-    <button type="button" data-cmd="확정" disabled title="디자인 값 정리 + 나머지 화면">확정</button>
+    <button type="button" data-cmd="확정" disabled title="실제 코드로 옮기고 띄워서 시안과 비교">확정</button>
     <button type="button" class="copy" disabled>복사</button>
   </div>
   <span class="done" id="done">복사했어요 — 채팅에 붙여 넣으세요</span>
